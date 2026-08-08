@@ -1,7 +1,7 @@
 // Photos are resized by Cloudflare on the site's zone. Asking for a few fixed
 // widths (never width times a fractional dpr) keeps the number of variants
 // small, so most requests hit Cloudflare's cache.
-const IMAGE_ZONE = "https://portgeochristmascruise.com.au";
+const IMAGE_ZONE = "https://jiuway.com";
 
 export const DEFAULT_PHOTO_QUALITY = 75;
 

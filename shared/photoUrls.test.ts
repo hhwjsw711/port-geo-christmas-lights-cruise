@@ -6,7 +6,7 @@ const source = "https://files.example/photo.jpg";
 describe("resized photo URLs", () => {
   it("asks Cloudflare for a fixed width without upscaling or a dpr", () => {
     expect(resizedPhotoUrl(source, 480)).toBe(
-      "https://portgeochristmascruise.com.au/cdn-cgi/image/width=480,quality=75,format=auto,fit=scale-down/https://files.example/photo.jpg",
+      "https://jiuway.com/cdn-cgi/image/width=480,quality=75,format=auto,fit=scale-down/https://files.example/photo.jpg",
     );
     expect(resizedPhotoUrl(source, 128, 60)).toContain("quality=60");
   });

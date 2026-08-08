@@ -36,9 +36,9 @@ export const resend: Resend = new Resend(components.resend, {
 
 export const email = {
   adminFromAddress:
-    "Port Geographic Christmas Cruise Admin <admin@portgeochristmascruise.com.au>",
+    "Port Geographic Christmas Cruise Admin <admin@jiuway.com>",
 
-  replyToAddress: "Zaran Oliver <ZOliver@aigleroyal.com.au>",
+  replyToAddress: "Hu Hongwei <hhwjsw711@gmail.com>",
 
   // Matches the myEntries route in src/routes.ts
   myEntriesUrl() {
