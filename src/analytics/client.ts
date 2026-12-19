@@ -115,10 +115,9 @@ export async function initAnalytics() {
                 ...properties,
                 token: env.VITE_POSTHOG_KEY,
                 // Preview and local smoke tests must not inflate public reports.
-                environment: [
-                  "jiuway.com",
-                  "www.jiuway.com",
-                ].includes(location.hostname)
+                environment: ["jiuway.com", "www.jiuway.com"].includes(
+                  location.hostname,
+                )
                   ? "production"
                   : "test",
               },

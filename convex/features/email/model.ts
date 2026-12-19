@@ -35,8 +35,7 @@ export const resend: Resend = new Resend(components.resend, {
 });
 
 export const email = {
-  adminFromAddress:
-    "Port Geographic Christmas Cruise Admin <admin@jiuway.com>",
+  adminFromAddress: "Port Geographic Christmas Cruise Admin <admin@jiuway.com>",
 
   replyToAddress: "Hu Hongwei <hhwjsw711@gmail.com>",
 
