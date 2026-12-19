@@ -28,7 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
 const outDir = join(root, "work/signs");
 
-const SITE = "https://portgeochristmascruise.com.au";
+const SITE = "https://jiuway.com";
 const NAVY = "#0b1c3a";
 
 // A0 landscape, in mm

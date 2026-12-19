@@ -9,7 +9,7 @@ import EntryStatusBadge from "../EntryStatusBadge";
 // The rejection email's reply-to, email.replyToAddress in
 // convex/features/email/model.ts. That file pulls in the Resend component, so
 // it can't be imported here.
-const ARG_CONTACT_EMAIL = "ZOliver@aigleroyal.com.au";
+const ARG_CONTACT_EMAIL = "hhwjsw711@gmail.com";
 
 interface RejectedEntryStateProps {
   entry: Doc<"entries">;
