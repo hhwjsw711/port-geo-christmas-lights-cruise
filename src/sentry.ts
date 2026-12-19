@@ -2,12 +2,9 @@ import type { Breadcrumb, ErrorEvent } from "@sentry/react";
 
 // A public client key: it ships in the bundle whatever we do.
 const DSN =
-  "https://99bc5768435a1fe2c275c223f4dcd47b@o4508736647266304.ingest.us.sentry.io/4512336957734912";
+  "https://32b63eac17dd1007f151da04b49da00f@o4507536651452416.ingest.de.sentry.io/4512626676465744";
 
-const PRODUCTION_HOSTS = [
-  "portgeochristmascruise.com.au",
-  "www.portgeochristmascruise.com.au",
-];
+const PRODUCTION_HOSTS = ["jiuway.com", "www.jiuway.com"];
 
 // Production only: an agent watches this Sentry project and opens a thread for
 // anything serious, and agents test this site all day on localhost, `vite dev`

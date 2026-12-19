@@ -28,21 +28,19 @@ async function initOn(hostname: string, prod: boolean) {
 
 describe("sentry gating", () => {
   it("stays off in dev, previews, localhost and test mode", async () => {
-    expect(await initOn("portgeochristmascruise.com.au", false)).toBe(false);
+    expect(await initOn("jiuway.com", false)).toBe(false);
     expect(await initOn("localhost", true)).toBe(false);
     expect(
       await initOn("port-geo-christmas-lights-cruise.workers.dev", true),
     ).toBe(false);
-    expect(
-      await initOn("portgeochristmascruise.com.au.example.com", true),
-    ).toBe(false);
+    expect(await initOn("jiuway.com.example.com", true)).toBe(false);
     vi.stubEnv("VITE_IS_TEST_MODE", "true");
-    expect(await initOn("portgeochristmascruise.com.au", true)).toBe(false);
+    expect(await initOn("jiuway.com", true)).toBe(false);
     expect(sdk.init).not.toHaveBeenCalled();
   });
 
   it("reports errors only from the production site", async () => {
-    expect(await initOn("www.portgeochristmascruise.com.au", true)).toBe(true);
+    expect(await initOn("www.jiuway.com", true)).toBe(true);
     const options = sdk.init.mock.calls[0][0];
     expect(options.environment).toBe("production");
     expect(options.release).toBe("port-geo-xmas-lights@test");
@@ -60,7 +58,7 @@ describe("sentry gating", () => {
 
   it("sends errors thrown while the SDK was loading", async () => {
     vi.stubEnv("PROD", true);
-    vi.stubGlobal("location", { hostname: "portgeochristmascruise.com.au" });
+    vi.stubGlobal("location", { hostname: "jiuway.com" });
     const { initSentry } = await import("./sentry");
     const started = initSentry();
     const boom = new Error("boom");
@@ -99,7 +97,7 @@ describe("sentry scrubbing", () => {
       user: { email: "jo@example.com", ip_address: "1.2.3.4" },
       message: "Failed for jo.smith+xmas@example.com.au",
       request: {
-        url: "https://portgeochristmascruise.com.au/signin?code=secret",
+        url: "https://jiuway.com/signin?code=secret",
         headers: { "User-Agent": "Safari", Referer: "https://x.com/?q=1" },
         query_string: "code=secret",
         cookies: { a: "b" },
@@ -110,7 +108,7 @@ describe("sentry scrubbing", () => {
     } as ErrorEvent);
     expect(event.user).toBeUndefined();
     expect(event.request).toEqual({
-      url: "https://portgeochristmascruise.com.au/signin",
+      url: "https://jiuway.com/signin",
       headers: { "User-Agent": "Safari" },
     });
     expect(event.message).toBe("Failed for [email]");
